@@ -31,7 +31,7 @@ SplitMate is a bill-splitting web app. It **only calculates and displays** each 
 ### Installation
 
 ```bash
-git clone https://github.com/Kalsaarnmy/splitmate.git
+git clone https://github.com/Kalsaarnmy/Inanda_kalsa_50424567_3IA12.git
 cd splitmate
 npm install
 ```
