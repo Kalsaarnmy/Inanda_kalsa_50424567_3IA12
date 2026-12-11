@@ -33,7 +33,7 @@ SplitMate adalah aplikasi web pembagi tagihan. Aplikasi ini **hanya menghitung d
 ### Instalasi
 
 ```bash
-git clone https://github.com/<username>/splitmate.git
+git clone https://github.com/Kalsaarnmy/splitmate.git
 cd splitmate
 npm install
 ```
