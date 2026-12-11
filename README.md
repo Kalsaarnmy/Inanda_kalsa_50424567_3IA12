@@ -1,7 +1,5 @@
 
 # SplitMate
-Web app pembagi tagihan berbasis item dengan perhitungan pajak, service, dan diskon proporsional. Dibangun dengan React, Express, PostgreSQL, dan Prisma.
-
 **Bahasa Indonesia** | [Read in English](README.en.md)
 
 > Bagi tagihan secara adil dan transparan, berdasarkan pesanan setiap orang.
