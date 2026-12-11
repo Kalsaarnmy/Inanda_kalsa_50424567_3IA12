@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Bill {
+  id            Int           @id @default(autoincrement())
+  title         String
+  place         String?
+  billDate      DateTime      @db.Date
+  notes         String?
+  taxType       String
+  taxValue      Float
+  serviceType   String
+  serviceValue  Float
+  discountType  String
+  discountValue Float
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  participants  Participant[]
+  items         Item[]
+}
+model Participant {
+  id          Int              @id @default(autoincrement())
+  billId      Int
+  name        String
+  bill        Bill             @relation(fields: [billId], references: [id], onDelete: Cascade)
+  assignments ItemAssignment[]
+}
+model Item {
+  id          Int              @id @default(autoincrement())
+  billId      Int
+  name        String
+  price       Int
+  qty         Int
+  bill        Bill             @relation(fields: [billId], references: [id], onDelete: Cascade)
+  assignments ItemAssignment[]
+}
+model ItemAssignment {
+  itemId        Int
+  participantId Int
+  item          Item        @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  @@id([itemId, participantId])
+}
